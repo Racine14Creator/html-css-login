@@ -4,59 +4,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>System UI/UX</title>
+    <meta name="description" content="Discover stories, photos and videos from the Voxa community">
+    <title>Voxa | Home</title>
     <link rel="stylesheet" href="./public/css/style.css">
+    <link rel="stylesheet" href="./public/css/feed.css">
+    <script src="./public/js/feed.js" defer></script>
 </head>
 
-<body>
-    <div class="container">
-        <div class="side">
-            <h1>Simplify management with our dashboard</h1>
-            <p>
-                Simplify your e-commerce management with our user friendly admin dashboard
-            </p>
+<body class="feed-page">
+    <!-- Lucide icons (ISC license) -->
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+        <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+        <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+        <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+        <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></symbol>
+        <symbol id="i-thumbs-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></symbol>
+        <symbol id="i-message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+        <symbol id="i-forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+        <symbol id="i-pen-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    </svg>
+    <header class="topbar">
+        <a class="topbar-brand" href="./index.html" aria-label="Voxa home">
+            <img src="./public/images/voxa-logo-horizontal.png" alt="Voxa">
+        </a>
+        <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <span class="sr-only">Search posts</span>
+            <input type="search" id="search" placeholder="Search Voxa">
+        </label>
+        <div class="topbar-actions" data-guest-only>
+            <a class="ghost-button" href="./login.html">Log in</a>
+            <a class="primary-button small" href="./registration.html">Create account</a>
         </div>
-        <div class="aside">
-            <!-- Logo -->
-            <div class="content">
-                <img src="./public/images/voxa-logo-horizontal.png" alt="Logo of Voxaglobal.org" class="" />
-                <h1>Welcome Back</h1>
-                <p>please Login to your account</p>
-            </div>
+        <div class="topbar-actions" data-user-only hidden>
+            <span class="avatar small" data-user-avatar></span>
+            <span class="topbar-user" data-user-name></span>
+            <button class="ghost-button" type="button" id="logout">Log out</button>
+        </div>
+    </header>
 
-            <form action="" method="post">
-                <div class="group">
-                    <input type="email" name="email" id="email" placeholder="Email" class="input">
-                </div>
-                <div class="group">
-                    <input type="password" name="password" placeholder="Password" class="input">
-                </div>
-                <div>
-                    <a href="#" class="forgetpassword">Forget Password</a>
-                </div>
-                <div class="group">
-                    <button type="submit" class="">Login</button>
-                </div>
-            </form>
+    <div class="feed-layout">
+        <aside class="sidebar left" aria-label="Shortcuts">
+            <nav class="side-nav">
+                <a class="active" href="#feed" data-filter="all">
+                    <svg class="icon side-icon" aria-hidden="true"><use href="#i-house"/></svg> All posts
+                </a>
+                <a href="#feed" data-filter="image">
+                    <svg class="icon side-icon" aria-hidden="true"><use href="#i-image"/></svg> Photos
+                </a>
+                <a href="#feed" data-filter="video">
+                    <svg class="icon side-icon" aria-hidden="true"><use href="#i-video"/></svg> Videos
+                </a>
+                <a href="#feed" data-filter="text">
+                    <svg class="icon side-icon" aria-hidden="true"><use href="#i-file-text"/></svg> Stories
+                </a>
+            </nav>
+            <p class="sidebar-note">Voxa · Privacy · Terms · © 2026</p>
+        </aside>
 
-            <div class="separator">
-                <span>Or Login with</span>
-            </div>
+        <main class="feed" id="feed">
+            <section class="card composer" aria-label="Create a post">
+                <div class="composer-row">
+                    <span class="avatar" data-user-avatar>?</span>
+                    <button class="composer-input" type="button" data-requires-auth="post">What's on your mind?</button>
+                </div>
+                <div class="composer-tools">
+                    <button type="button" data-requires-auth="post"><svg class="icon tool-photo" aria-hidden="true"><use href="#i-image"/></svg> Photo</button>
+                    <button type="button" data-requires-auth="post"><svg class="icon tool-video" aria-hidden="true"><use href="#i-video"/></svg> Video</button>
+                    <button type="button" data-requires-auth="post"><svg class="icon tool-feeling" aria-hidden="true"><use href="#i-smile"/></svg> Feeling</button>
+                </div>
+            </section>
 
-            <div class="group-btn">
-                <button class="btn">
-                    <!-- Icon -->
-                    <img src="./public/images/facebook.png" alt="" class="">
-                    <span class="">Facebook</span>
-                </button>
-                <button class="btn">
-                    <!-- Icon -->
-                    <img src="./public/images/google.png" alt="" class="">
-                    <span class="">Google</span>
-                </button>
-            </div>
+            <div id="posts" aria-live="polite"></div>
+            <p class="empty-state" id="empty-state" hidden>No posts match your search.</p>
+        </main>
+
+        <aside class="sidebar right" aria-label="Join Voxa">
+            <section class="card join-card" data-guest-only>
+                <h2>New to Voxa?</h2>
+                <p>Create an account to like, comment and share the posts you love.</p>
+                <a class="primary-button" href="./registration.html">Create account</a>
+                <a class="text-link" href="./login.html">I already have an account</a>
+            </section>
+            <section class="card trending">
+                <h2>Trending</h2>
+                <ul>
+                    <li><span>#RemoteWork</span><small>1.2k posts</small></li>
+                    <li><span>#DesignTips</span><small>845 posts</small></li>
+                    <li><span>#Productivity</span><small>620 posts</small></li>
+                    <li><span>#NatureWalks</span><small>311 posts</small></li>
+                </ul>
+            </section>
+        </aside>
+    </div>
+
+    <div class="guest-banner" data-guest-only>
+        <p><strong>See more on Voxa.</strong> Log in or create an account to join the conversation.</p>
+        <div>
+            <a class="ghost-button light" href="./login.html">Log in</a>
+            <a class="primary-button small" href="./registration.html">Create account</a>
         </div>
     </div>
+
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-dialog-title">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <div class="dialog-icon"><svg class="icon" aria-hidden="true"><use id="auth-dialog-icon" href="#i-thumbs-up"/></svg></div>
+        <h2 id="auth-dialog-title">You need an account</h2>
+        <p id="auth-dialog-text">Log in or create an account to interact with this post.</p>
+        <a class="primary-button" id="auth-dialog-login" href="./login.html">Log in</a>
+        <a class="ghost-button block" id="auth-dialog-register" href="./registration.html">Create new account</a>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <template id="post-template">
+        <article class="card post">
+            <header class="post-header">
+                <span class="avatar" data-avatar></span>
+                <div>
+                    <strong data-author></strong>
+                    <small><span data-time></span> · <svg class="icon inline" aria-hidden="true"><use href="#i-globe"/></svg> Public</small>
+                </div>
+            </header>
+            <p class="post-text" data-text></p>
+            <div class="post-media" data-media></div>
+            <div class="post-stats">
+                <span data-likes></span>
+                <span><span data-comment-count></span> · <span data-shares></span></span>
+            </div>
+            <div class="post-actions">
+                <button type="button" data-action="like" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true"><use href="#i-thumbs-up"/></svg>
+                    Like
+                </button>
+                <button type="button" data-action="comment">
+                    <svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg>
+                    Comment
+                </button>
+                <button type="button" data-action="share">
+                    <svg class="icon" aria-hidden="true"><use href="#i-forward"/></svg>
+                    Share
+                </button>
+            </div>
+            <div class="post-comments">
+                <ul data-comments></ul>
+                <form class="comment-form" data-comment-form>
+                    <span class="avatar small" data-user-avatar>?</span>
+                    <input type="text" name="comment" placeholder="Write a comment..." aria-label="Write a comment" autocomplete="off">
+                </form>
+            </div>
+        </article>
+    </template>
 </body>
 
 </html>

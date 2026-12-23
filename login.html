@@ -1,16 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>System UI/UX</title>
+    <meta name="description" content="Sign in to your Voxa account">
+    <title>Voxa | Sign in</title>
+    <link rel="stylesheet" href="./public/css/style.css">
+    <script src="./public/js/main.js" defer></script>
 </head>
+<body data-auth-page="login">
+    <main class="auth-shell">
+        <section class="auth-visual" aria-label="Voxa dashboard">
+            <div class="visual-content">
+                <span class="eyebrow">Voxa workspace</span>
+                <h1>Manage everything from one beautiful dashboard.</h1>
+                <p>Bring your work, people, and progress together.</p>
+            </div>
+        </section>
 
-<body>
-    <div class="container">
+        <section class="auth-panel">
+            <div class="auth-card">
+                <a href="./index.html" aria-label="Back to Voxa home"><img class="brand" src="./public/images/voxa-logo-horizontal.png" alt="Voxa"></a>
+                <header class="auth-heading">
+                    <h2>Welcome back</h2>
+                    <p>Sign in to continue to your account.</p>
+                </header>
 
-    </div>
+                <form id="auth-form" novalidate>
+                    <div class="field">
+                        <label for="email">Email address</label>
+                        <input class="input" type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+                        <small class="field-error" data-error-for="email"></small>
+                    </div>
+                    <div class="field">
+                        <div class="label-row">
+                            <label for="password">Password</label>
+                            <a href="./forget-password.html">Forgot password?</a>
+                        </div>
+                        <div class="password-wrap">
+                            <input class="input" type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required minlength="8">
+                            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+                        </div>
+                        <small class="field-error" data-error-for="password"></small>
+                    </div>
+                    <button class="primary-button" type="submit">Sign in</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="separator"><span>or continue with</span></div>
+                <div class="social-buttons">
+                    <button type="button" class="social-button" data-provider="Google"><img src="./public/images/Google.png" alt="">Google</button>
+                    <button type="button" class="social-button" data-provider="Facebook"><img src="./public/images/facebook.png" alt="">Facebook</button>
+                </div>
+                <p class="auth-switch">New to Voxa? <a href="./registration.html">Create an account</a></p>
+            </div>
+        </section>
+    </main>
 </body>
-
 </html>
